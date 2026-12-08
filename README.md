@@ -29,18 +29,41 @@ Tested with kjk **v0.24.0** and the USA discs only.
 
 **Not checked:** a play-through past the Endar Spire opening, KOTOR II in a real session, lightsaber combat feel, and any other region's discs.
 
-## Usage
+## How to install (Windows)
 
-See [`HOW TO INSTALL.txt`](HOW%20TO%20INSTALL.txt). In short:
+**You need:**
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\Convert-All.ps1 `
-  -Kotor1 "X:\KOTOR.iso" -Kotor2 "X:\KOTOR2.iso" -JediAcademy "X:\JA.iso" `
-  -Out "X:\kjk-games" -Kjk "X:\kjk\kjk-v0.24.0-windows-x86_64"
-```
+* Your own Xbox disc images (`.iso`) of KOTOR, KOTOR II and Jedi Academy. kjk uses all
+  three: KOTOR for the worlds and story, Jedi Academy for the lightsaber combat.
+* [Node.js](https://nodejs.org) 22 or newer (the LTS download).
+* `ffmpeg.exe` and `ffprobe.exe` from [ffmpeg.org](https://ffmpeg.org/download.html).
+* kjk v0.24.0 from [kjk's releases](https://github.com/kjk-engine/kjk/releases), unzipped anywhere.
+* About 35 GB free while converting, and about 20 GB afterwards.
 
-Needs Node.js 22+ and ffmpeg. With `-Kjk`, it writes kjk's `.env` and a `Play kjk.bat`,
-then runs `kjk import k1/tsl --force`.
+**Steps:**
+
+1. On this page, click **Code → Download ZIP** and unzip it anywhere.
+2. Put `ffmpeg.exe` and `ffprobe.exe` in the unzipped folder, next to `Convert-All.ps1`.
+3. Open that folder, click the address bar, type `powershell` and press Enter.
+4. Paste this line, change the paths to your own, and press Enter:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\Convert-All.ps1 -Kotor1 "D:\Xbox\KOTOR.iso" -Kotor2 "D:\Xbox\KOTOR2.iso" -JediAcademy "D:\Xbox\JA.iso" -Out "D:\kjk-games" -Kjk "D:\kjk\kjk-v0.24.0-windows-x86_64"
+   ```
+
+   * `-Out` is where the converted games go.
+   * `-Kjk` is the folder that holds `kjk.exe`.
+
+5. Wait 15–40 minutes. The script:
+   * copies each disc;
+   * converts the textures, models and sounds;
+   * points kjk at the games;
+   * runs kjk's first import.
+
+   If it stops part way, run the same line again; finished files are kept.
+6. Start the game with **`Play kjk.bat`** in kjk's folder.
+
+[`HOW TO INSTALL.txt`](HOW%20TO%20INSTALL.txt) has the same steps, plus a list of what the converter changes.
 
 ## Known bugs and open problems
 
