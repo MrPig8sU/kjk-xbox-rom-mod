@@ -1,0 +1,21 @@
+# never commit game data or converted output
+*.iso
+*.xiso
+*.bif
+*.key
+*.rim
+*.erf
+*.mod
+*.pk3
+*.gob
+*.gfc
+*.tlk
+*.wav
+*.mp3
+*.bik
+*.xmv
+Converted Games/
+_work/
+kjk-data/
+ffmpeg.exe
+ffprobe.exe

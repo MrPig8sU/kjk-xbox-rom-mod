@@ -1,0 +1,110 @@
+ROM MOD: play kjk with your Xbox copies of KOTOR, KOTOR II and Jedi Academy
+===========================================================================
+
+kjk (https://github.com/kjk-engine/kjk) plays KOTOR 1 and KOTOR II with Jedi
+Academy's real-time lightsaber combat. Normally it needs the PC versions.
+This pack converts your own Xbox discs into game folders kjk accepts.
+
+* It contains NO game files. You convert the discs you own.
+* Your disc images are only read, never changed.
+* kjk is not included. Download it from its official Releases page.
+
+
+WHAT YOU NEED
+-------------
+1. Your own Xbox disc images (.iso) of:
+     - Star Wars: Knights of the Old Republic
+     - Star Wars: Knights of the Old Republic II - The Sith Lords
+     - Star Wars Jedi Knight: Jedi Academy
+   kjk needs all three: KOTOR for the worlds and story, Jedi Academy for the
+   lightsabers, moves and animations. Tested with the USA discs.
+2. Node.js 22 or newer: https://nodejs.org (the LTS download is fine).
+3. ffmpeg.exe (and ffprobe.exe): https://ffmpeg.org/download.html
+   Put both next to Convert-All.ps1, or have ffmpeg on your PATH.
+4. kjk for Windows: https://github.com/kjk-engine/kjk/releases
+   Unzip it anywhere.
+5. Free space: about 35 GB while converting, about 20 GB afterwards.
+
+
+INSTALL
+-------
+1. Unzip this ROM Mod folder anywhere.
+2. Open the ROM Mod folder, click the address bar, type  powershell  and
+   press Enter.
+3. Paste this line, with your own paths, and press Enter:
+
+   powershell -ExecutionPolicy Bypass -File .\Convert-All.ps1 -Kotor1 "D:\Xbox\KOTOR.iso" -Kotor2 "D:\Xbox\KOTOR2.iso" -JediAcademy "D:\Xbox\JA.iso" -Out "D:\kjk-games" -Kjk "D:\kjk\kjk-v0.24.0-windows-x86_64"
+
+   -Out  is where the converted games go.
+   -Kjk  is the folder where kjk.exe is. The script writes kjk's .env there
+         (it tells kjk where the games are) and a "Play kjk.bat".
+
+4. Wait. It copies each disc, fixes the Xbox textures, re-joins the levels,
+   and turns about 32,000 voice and music files into WAV. Expect 15 to 40
+   minutes depending on your PC. If it stops part way, run the same line
+   again: finished files are kept.
+5. Start kjk with "Play kjk.bat" in kjk's folder. The first start imports
+   the game data once (a few minutes), then shows the main menu.
+
+With -Kjk, the script also runs kjk's import for KOTOR and KOTOR II at the
+end. If you ever convert again without -Kjk, run these yourself from kjk's
+folder, or conversations play with no voices:
+   kjk.exe import k1 --force
+   kjk.exe import tsl --force
+
+Saves, settings and kjk's data store go to <Out>\kjk-data (pass
+-KjkData "X:\somewhere" to put them elsewhere).
+
+
+WHAT THE CONVERTER CHANGES
+--------------------------
+KOTOR 1 and II
+  * Xbox textures (TXB) become PC textures (TPC). The ~480 that the Xbox
+    stores "swizzled" (scrambled for the Xbox GPU) are put back in order.
+  * The Xbox splits every level into extra area archives (_a.rim, _adx.rim).
+    These are folded back into the level, the way the PC version keeps them.
+  * Xbox-only global archives go into a texture pack kjk loads.
+  * Models: the Xbox writes three kinds of model part differently from the
+    PC: character skins (bone data), hair and cloth ("dangly" meshes) and
+    room walkmeshes. Each is rewritten to the PC layout, so characters,
+    heads and the levels themselves show up. Afterwards every model is read
+    back the way kjk reads it, and any that would fail are listed.
+  * Voices and music (Xbox WMA / ADPCM) become WAV.
+  * Sound effects inside the game archives (Xbox ADPCM) become plain WAV.
+  * KOTOR 1's Xbox movies (.xmv) are kept. kjk plays them through ffmpeg,
+    which is why ffmpeg.exe is copied next to kjk.exe.
+Jedi Academy
+  * The Xbox game archive (assets.gob / assets.gfc) is unpacked.
+  * Models (.glm): the Xbox packs their vertices smaller (16-bit numbers);
+    they are rewritten to the PC layout. Without this kjk can't build the
+    player and the game doesn't start.
+  * Xbox textures (.dds) become .png, and everything goes into
+    base\assets0.pk3, like the PC version.
+  * Lightsaber, Force and combat sounds come out of the Xbox sound bank
+    into base\assets1.pk3. Jedi Academy's own story dialogue is skipped;
+    kjk doesn't use it.
+
+
+KNOWN LIMITS
+------------
+* Made and tested against kjk v0.24.0. A later kjk may expect more files.
+* The Xbox versions don't have the PC patches' extras (for example the
+  PC-only Yavin Station content of KOTOR 1).
+* Only the USA discs were tested.
+
+
+FILES
+-----
+Convert-All.ps1          runs every step
+tools\xiso-extract.js    copies the files off an Xbox disc image
+tools\odyssey.js         reads/writes KOTOR's archives (KEY/BIF, ERF, RIM)
+tools\kotor-convert.js   KOTOR 1 / II: Xbox layout -> PC layout
+tools\xbox-mdl.js        KOTOR 1 / II: Xbox models (skins, dangly, walkmesh) -> PC
+tools\xbox-adpcm.js      KOTOR 1 / II: Xbox ADPCM sound effects -> PCM WAV
+tools\check-mdl.js       KOTOR 1 / II: reads every model back as kjk does
+tools\glm-xbox.js        Jedi Academy: Xbox models (.glm) -> PC layout
+tools\gob-extract.js     unpacks Jedi Academy's Xbox archive (GOB/GFC)
+tools\ja-convert.js      Jedi Academy textures -> PNG, packs assets0.pk3
+tools\ja-sounds.js       Jedi Academy sounds from the Xbox sound bank
+tools\ja-sound-names.txt the sound names the bank is searched for
+tools\zip.js             writes the .pk3 (zip) archives
