@@ -80,7 +80,7 @@ Tested with kjk **v0.24.0** and the USA discs only.
    `texturepacks/swpc_tex_gui.erf is missing`. Menus and HUD looked right, but some GUI art
    may fall back to stand-ins. One fix would be to build the pack from the Xbox GUI textures.
 4. **Character textures are low resolution.** Xbox character, head and armour textures are
-   256×256 (DXT). They convert correctly but look soft. An optional AI-upscale step would help.
+   256×256 (DXT). They convert correctly but look soft. An optional upscale step would help.
 5. **The Xbox talk table has controller prompts.** Lines like
    `"Who are you? [Press <abutton> to select highlighted response.]"` come from the Xbox
    `dialog.tlk`. They could be stripped or mapped.
