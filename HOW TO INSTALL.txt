@@ -18,33 +18,42 @@ WHAT YOU NEED
      - Star Wars Jedi Knight: Jedi Academy
    kjk needs all three: KOTOR for the worlds and story, Jedi Academy for the
    lightsabers, moves and animations. Tested with the USA discs.
-2. Node.js 22 or newer: https://nodejs.org (the LTS download is fine).
-3. ffmpeg.exe (and ffprobe.exe): https://ffmpeg.org/download.html
-   Put both next to Convert-All.ps1, or have ffmpeg on your PATH.
-4. kjk for Windows: https://github.com/kjk-engine/kjk/releases
+2. Node.js (the LTS version): https://nodejs.org
+   Install it by clicking Next through the installer.
+3. ffmpeg: from https://www.gyan.dev/ffmpeg/builds/ download
+   "ffmpeg-release-essentials.zip" and unzip it. ffmpeg.exe and ffprobe.exe
+   are in its "bin" folder.
+4. kjk v0.24.0 for Windows: https://github.com/kjk-engine/kjk/releases
    Unzip it anywhere.
 5. Free space: about 35 GB while converting, about 20 GB afterwards.
 
 
-INSTALL
--------
+INSTALL (THE EASY WAY)
+----------------------
 1. Unzip this ROM Mod folder anywhere.
-2. Open the ROM Mod folder, click the address bar, type  powershell  and
-   press Enter.
-3. Paste this line, with your own paths, and press Enter:
+2. Copy ffmpeg.exe and ffprobe.exe into it, next to Start.bat.
+   (If you skip this, Start.bat asks you where ffmpeg.exe is.)
+3. Double-click Start.bat. If Windows says "Windows protected your PC",
+   click "More info", then "Run anyway".
+4. Pick each file when it asks: your three disc images, kjk.exe, and an
+   empty folder for the converted games.
+5. Click Yes to start, then wait 15 to 40 minutes. Leave the black window
+   open until it says Done. If it stops part way, run Start.bat again:
+   finished parts are kept.
+6. Play: double-click "Play kjk.bat" in kjk's folder. Use it every time
+   instead of kjk.exe. The first start imports the game data once (a few
+   minutes), then shows the main menu.
+
+
+INSTALL BY HAND (ADVANCED)
+--------------------------
+Open PowerShell in this folder and run, with your own paths:
 
    powershell -ExecutionPolicy Bypass -File .\Convert-All.ps1 -Kotor1 "D:\Xbox\KOTOR.iso" -Kotor2 "D:\Xbox\KOTOR2.iso" -JediAcademy "D:\Xbox\JA.iso" -Out "D:\kjk-games" -Kjk "D:\kjk\kjk-v0.24.0-windows-x86_64"
 
    -Out  is where the converted games go.
    -Kjk  is the folder where kjk.exe is. The script writes kjk's .env there
          (it tells kjk where the games are) and a "Play kjk.bat".
-
-4. Wait. It copies each disc, fixes the Xbox textures, re-joins the levels,
-   and turns about 32,000 voice and music files into WAV. Expect 15 to 40
-   minutes depending on your PC. If it stops part way, run the same line
-   again: finished files are kept.
-5. Start kjk with "Play kjk.bat" in kjk's folder. The first start imports
-   the game data once (a few minutes), then shows the main menu.
 
 With -Kjk, the script also runs kjk's import for KOTOR and KOTOR II at the
 end. If you ever convert again without -Kjk, run these yourself from kjk's
@@ -95,6 +104,7 @@ KNOWN LIMITS
 
 FILES
 -----
+Start.bat / Start.ps1    easy start: asks for each file, then runs Convert-All.ps1
 Convert-All.ps1          runs every step
 tools\xiso-extract.js    copies the files off an Xbox disc image
 tools\odyssey.js         reads/writes KOTOR's archives (KEY/BIF, ERF, RIM)

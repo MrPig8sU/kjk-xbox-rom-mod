@@ -31,39 +31,43 @@ Tested with kjk **v0.24.0** and the USA discs only.
 
 ## How to install (Windows)
 
-**You need:**
+### Before you start, get these 4 things
 
-* Your own Xbox disc images (`.iso`) of KOTOR, KOTOR II and Jedi Academy. kjk uses all
-  three: KOTOR for the worlds and story, Jedi Academy for the lightsaber combat.
-* [Node.js](https://nodejs.org) 22 or newer (the LTS download).
-* `ffmpeg.exe` and `ffprobe.exe` from [ffmpeg.org](https://ffmpeg.org/download.html).
-* kjk v0.24.0 from [kjk's releases](https://github.com/kjk-engine/kjk/releases), unzipped anywhere.
-* About 35 GB free while converting, and about 20 GB afterwards.
+1. **Your three Xbox disc images (`.iso`)**: *Knights of the Old Republic*, *KOTOR II: The Sith Lords*
+   and *Jedi Academy*. kjk needs all three: KOTOR for the worlds and story, Jedi Academy for the
+   lightsaber combat.
+2. **Node.js**: download the **LTS** version from <https://nodejs.org> and install it (just click Next).
+3. **ffmpeg**: from <https://www.gyan.dev/ffmpeg/builds/>, download **ffmpeg-release-essentials.zip**
+   and unzip it. `ffmpeg.exe` and `ffprobe.exe` are in its `bin` folder.
+4. **kjk v0.24.0**: from <https://github.com/kjk-engine/kjk/releases>, download the Windows zip and
+   unzip it anywhere.
 
-**Steps:**
+You also need about **35 GB free** on the drive the games will go to (about 20 GB once it's finished).
 
-1. On this page, click **Code → Download ZIP** and unzip it anywhere.
-2. Put `ffmpeg.exe` and `ffprobe.exe` in the unzipped folder, next to `Convert-All.ps1`.
-3. Open that folder, click the address bar, type `powershell` and press Enter.
-4. Paste this line, change the paths to your own, and press Enter:
+### Install
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\Convert-All.ps1 -Kotor1 "D:\Xbox\KOTOR.iso" -Kotor2 "D:\Xbox\KOTOR2.iso" -JediAcademy "D:\Xbox\JA.iso" -Out "D:\kjk-games" -Kjk "D:\kjk\kjk-v0.24.0-windows-x86_64"
-   ```
+1. At the top of this page, click the green **Code** button, then **Download ZIP**. Unzip it anywhere.
+2. Copy `ffmpeg.exe` and `ffprobe.exe` (from ffmpeg's `bin` folder) into the unzipped folder, next to
+   `Start.bat`. *(If you skip this, Start.bat asks you where ffmpeg.exe is.)*
+3. Double-click **`Start.bat`**. If Windows shows "Windows protected your PC", click
+   **More info → Run anyway**.
+4. Pick each file when it asks:
+   * your KOTOR, KOTOR II and Jedi Academy disc images;
+   * `kjk.exe`;
+   * an empty folder for the converted games.
+5. Click **Yes** to start, then wait **15–40 minutes**. Leave the black window open until it says
+   **Done**. If it stops part way, run Start.bat again; finished parts are kept.
+6. **Play:** double-click **`Play kjk.bat`** in kjk's folder. Use it every time instead of `kjk.exe`.
 
-   * `-Out` is where the converted games go.
-   * `-Kjk` is the folder that holds `kjk.exe`.
+### For advanced users
 
-5. Wait 15–40 minutes. The script:
-   * copies each disc;
-   * converts the textures, models and sounds;
-   * points kjk at the games;
-   * runs kjk's first import.
+`Start.bat` just runs `Convert-All.ps1`, which you can also run directly:
 
-   If it stops part way, run the same line again; finished files are kept.
-6. Start the game with **`Play kjk.bat`** in kjk's folder.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Convert-All.ps1 -Kotor1 "D:\Xbox\KOTOR.iso" -Kotor2 "D:\Xbox\KOTOR2.iso" -JediAcademy "D:\Xbox\JA.iso" -Out "D:\kjk-games" -Kjk "D:\kjk\kjk-v0.24.0-windows-x86_64"
+```
 
-[`HOW TO INSTALL.txt`](HOW%20TO%20INSTALL.txt) has the same steps, plus a list of what the converter changes.
+[`HOW TO INSTALL.txt`](HOW%20TO%20INSTALL.txt) also lists everything the converter changes.
 
 ## Known bugs and open problems
 
@@ -178,6 +182,7 @@ The ÷64 scale checks out against the skeleton: the head top is at z 67, over th
 
 | File | What it does |
 |---|---|
+| `Start.bat` / `Start.ps1` | Easy start: asks for each file in a window, then runs `Convert-All.ps1` |
 | `Convert-All.ps1` | Runs every step |
 | `tools/xiso-extract.js` | Copies the files off an Xbox disc image |
 | `tools/odyssey.js` | Reads and writes KEY/BIF, ERF/MOD, RIM |
